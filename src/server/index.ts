@@ -22,7 +22,8 @@ export async function startServer() {
   try {
     const transport = new StdioServerTransport();
     await server.connect(transport);
-    console.log(
+    // MCP stdio requires stdout to be JSON-RPC only; send banners to stderr.
+    console.error(
       `${CONFIG.serverName} v${CONFIG.serverVersion} running on stdio`
     );
   } catch (error) {
